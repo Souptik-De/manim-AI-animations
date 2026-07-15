@@ -1,0 +1,24 @@
+[project]
+name = "manim-mergesort-demo"
+version = "0.1.0"
+description = "Merge Sort visualizer: PDF → Groq → Manim → Gradio"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "gradio>=6.20.0",
+    "groq>=1.5.0",
+    "manim>=0.20.1",
+    "manim-slides[pyside6]>=5.6.0",
+    "pymupdf>=1.28.0",
+    "python-dotenv>=1.2.2",
+]
+
+[project.scripts]
+mergesort-demo = "mergesort_demo.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mergesort_demo"]
